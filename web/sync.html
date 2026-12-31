@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Trap — Sync Transaction</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 85% 18%, rgba(74, 96, 120, 0.42), transparent 55%), #06080B;
+      color: #ffffff;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      padding: 28px 24px;
+      border-radius: 26px;
+      background: rgba(28, 33, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      text-align: center;
+    }
+    h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 8px; }
+    p { font-size: 14px; color: rgba(235, 235, 245, 0.68); line-height: 1.5; margin-bottom: 22px; }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: #24B45C;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Money Trap</h1>
+    <p>Opening Money Trap to sync this transaction to your ledger...</p>
+    <a id="openBtn" class="btn" href="#">Open in Money Trap</a>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var d = params.get('d');
+      var deepLink = d ? 'money-trap://sync?d=' + encodeURIComponent(d) : 'money-trap://';
+      document.getElementById('openBtn').setAttribute('href', deepLink);
+      window.location.replace(deepLink);
+    })();
+  </script>
+</body>
+</html>
